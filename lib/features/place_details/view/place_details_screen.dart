@@ -1,10 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:tourist_app/core/helpers/spacing.dart';
-import 'package:tourist_app/core/widgets/favorite_icon_button.dart';
-import 'package:tourist_app/core/widgets/round_button.dart';
 import 'package:tourist_app/features/explore/data/models/place_model.dart';
 import 'package:tourist_app/features/place_details/view/widgets/about_section.dart';
 import 'package:tourist_app/features/place_details/view/widgets/activities_section.dart';

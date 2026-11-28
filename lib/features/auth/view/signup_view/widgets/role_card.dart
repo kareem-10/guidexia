@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
 
 class RoleCard extends StatelessWidget {
