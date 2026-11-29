@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tourist_app/core/helpers/app_regex.dart';
+
 import 'package:tourist_app/core/helpers/spacing.dart';
 import 'package:tourist_app/core/widgets/app_text_form_field.dart';
 import 'package:tourist_app/features/auth/view_model/login_cubit/login_cubit.dart';
+import 'password_input_field.dart';
 
-class EmailAndPassword extends StatefulWidget {
+class EmailAndPassword extends StatelessWidget {
   const EmailAndPassword({super.key});
-
-  @override
-  State<EmailAndPassword> createState() => _EmailAndPasswordState();
-}
-
-class _EmailAndPasswordState extends State<EmailAndPassword> {
-  bool obscurePassword = true;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LoginCubit>();
+    final textTheme = Theme.of(context).textTheme;
 
     return Form(
       key: cubit.signInFormKey,
@@ -26,55 +22,39 @@ class _EmailAndPasswordState extends State<EmailAndPassword> {
         children: [
           Text(
             'Email address',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
-
-          verticalSpace(8),
-
+          verticalSpace(10),
           AppTextFormField(
             controller: cubit.signInEmail,
             hintText: 'Enter your email',
+            prefixIcon: Icons.email_outlined,
+            keyboardType: TextInputType.emailAddress,
             validator: (value) {
-              if (value == null ||
-                  value.trim().isEmpty ||
-                  !AppRegex.isEmailValid(value.trim())) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Please enter your email';
+              }
+
+              if (!AppRegex.isEmailValid(value.trim())) {
                 return 'Please enter a valid email';
               }
+
               return null;
             },
           ),
-
-          verticalSpace(24),
-
+          verticalSpace(22),
           Text(
             'Password',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
-
-          verticalSpace(8),
-
-          AppTextFormField(
+          verticalSpace(10),
+          PasswordInputField(
             controller: cubit.signInPassword,
-            hintText: 'Enter your password',
-            isObscureText: obscurePassword,
-            suffixIcon: IconButton(
-              onPressed: () {
-                setState(() => obscurePassword = !obscurePassword);
-              },
-              icon: Icon(
-                obscurePassword
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
-              ),
-            ),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Password is required';
+                return 'Please enter your password';
               }
+
               return null;
             },
           ),

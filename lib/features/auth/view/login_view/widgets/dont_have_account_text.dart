@@ -1,5 +1,6 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:tourist_app/core/helpers/extentions.dart';
 import 'package:tourist_app/core/routing/routes.dart';
 
@@ -10,29 +11,33 @@ class DontHaveAccountText extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    return RichText(
-      textAlign: TextAlign.center,
-      text: TextSpan(
-        children: [
-          TextSpan(
-            text: 'Don\'t have an account?',
-            style: textTheme.bodySmall,
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          "Don't have an account?",
+          style: textTheme.bodySmall?.copyWith(fontSize: 12.sp),
+        ),
+        TextButton(
+          onPressed: () {
+            context.pushReplacementNamed(Routes.signUpScreen);
+          },
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.symmetric(horizontal: 6.w),
+            minimumSize: Size.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          TextSpan(
-            text: ' Sign Up',
+          child: Text(
+            'Sign Up',
             style: textTheme.labelLarge?.copyWith(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w700,
               color: scheme.primary,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                context.pushReplacementNamed(Routes.signUpScreen);
-              },
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
-

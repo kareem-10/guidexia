@@ -4,9 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tourist_app/core/functions/auth_navigation.dart';
 import 'package:tourist_app/core/functions/show_toast.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
-import 'package:tourist_app/core/routing/routes.dart';
 import 'package:tourist_app/core/widgets/app_text_button.dart';
+import 'package:tourist_app/features/auth/view/signup_view/widgets/already_have_account_text.dart';
 import 'package:tourist_app/features/auth/view/signup_view/widgets/signup_form.dart';
+import 'package:tourist_app/features/auth/view/signup_view/widgets/signup_header.dart';
 import 'package:tourist_app/features/auth/view_model/signup_cubit/signup_cubit.dart';
 import 'package:tourist_app/features/auth/view_model/signup_cubit/signup_state.dart';
 
@@ -15,14 +16,12 @@ class SignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
 
     return BlocConsumer<SignupCubit, SignupState>(
       listener: (context, state) {
         if (state is SignupSuccess) {
           showToast('Account created successfully');
-
           AuthNavigation.navigateByRole(context, state.user);
         } else if (state is SignupError) {
           showToast(state.message);
@@ -34,72 +33,51 @@ class SignupScreen extends StatelessWidget {
         return Scaffold(
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 28.h),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.fromLTRB(22.w, 18.h, 22.w, 28.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Center(
-                    child: Container(
-                      height: 64.w,
-                      width: 64.w,
-                      decoration: BoxDecoration(
-                        color: scheme.primary.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Icon(
-                        Icons.travel_explore_rounded,
-                        size: 34,
-                        color: scheme.primary,
-                      ),
-                    ),
-                  ),
+                  const SignupHeader(),
 
-                  verticalSpace(24),
+                  verticalSpace(28),
 
                   Text(
-                    'Create account',
-                    style: textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                    'Create your account',
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.6,
                     ),
                   ),
 
-                  verticalSpace(8),
+                  verticalSpace(7),
 
                   Text(
-                    'Join us and start exploring amazing destinations.',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                    'Tell us a little about yourself to get started.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.5,
                     ),
                   ),
 
-                  verticalSpace(32),
+                  verticalSpace(25),
 
                   const SignupForm(),
 
                   verticalSpace(28),
 
                   AppTextButton(
-                    buttonText: isLoading ? 'Creating...' : 'Create Account',
+                    buttonText: 'Create Account',
+                    isLoading: isLoading,
+                    showArrow: true,
                     onPressed: isLoading
                         ? null
-                        : () => validateThenDoSignup(context),
+                        : () => _validateAndSignup(context),
                   ),
 
-                  verticalSpace(24),
+                  verticalSpace(23),
 
-                  Center(
-                    child: TextButton(
-                      onPressed: isLoading
-                          ? null
-                          : () {
-                              Navigator.pushReplacementNamed(
-                                context,
-                                Routes.loginScreen,
-                              );
-                            },
-                      child: const Text('Already have an account? Login'),
-                    ),
-                  ),
+                  Center(child: const AlreadyHaveAccountText()),
                 ],
               ),
             ),
@@ -109,7 +87,7 @@ class SignupScreen extends StatelessWidget {
     );
   }
 
-  void validateThenDoSignup(BuildContext context) {
+  void _validateAndSignup(BuildContext context) {
     final cubit = context.read<SignupCubit>();
 
     if (cubit.signupFormKey.currentState?.validate() ?? false) {
