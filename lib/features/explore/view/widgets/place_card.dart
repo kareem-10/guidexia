@@ -46,21 +46,18 @@ class PlaceCard extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             // Background image
-            Hero(
-              tag: place.id,
-              child: CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.cover,
-                fadeInDuration: const Duration(milliseconds: 400),
-                placeholder: (_, _) =>
-                    Image.asset('assets/images/loading.gif', fit: BoxFit.cover),
-                errorWidget: (_, _, _) => Container(
-                  color: scheme.surfaceContainerHighest,
-                  child: Icon(
-                    Icons.image_not_supported_outlined,
-                    color: scheme.onSurfaceVariant,
-                    size: 30.sp,
-                  ),
+            CachedNetworkImage(
+              imageUrl: imageUrl,
+              fit: BoxFit.cover,
+              fadeInDuration: const Duration(milliseconds: 400),
+              placeholder: (_, _) =>
+                  Image.asset('assets/images/loading.gif', fit: BoxFit.cover),
+              errorWidget: (_, _, _) => Container(
+                color: scheme.surfaceContainerHighest,
+                child: Icon(
+                  Icons.image_not_supported_outlined,
+                  color: scheme.onSurfaceVariant,
+                  size: 30.sp,
                 ),
               ),
             ),

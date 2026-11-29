@@ -28,19 +28,15 @@ class ProfileRepository {
   }) async {
     final Map<String, dynamic> data = {};
 
-    if (firstName != null) data['firstName'] = firstName;
-    if (lastName != null) data['lastName'] = lastName;
-    if (phoneNumber != null) data['phoneNumber'] = phoneNumber;
-    if (bio != null) data['bio'] = bio;
-    if (location != null) data['location'] = location;
+    if (firstName != null) data['FirstName'] = firstName;
+    if (lastName != null) data['LastName'] = lastName;
+    if (phoneNumber != null) data['PhoneNumber'] = phoneNumber;
+    if (bio != null) data['Bio'] = bio;
+    if (location != null) data['Location'] = location;
 
-    final response = await _apiConsumer.put(EndPoints.getUserData, data: data);
+    await _apiConsumer.put(EndPoints.getUserData, data: data, isFromData: true);
 
-    final profileJson = response is Map && response['data'] is Map
-        ? Map<String, dynamic>.from(response['data'])
-        : Map<String, dynamic>.from(response);
-
-    return ProfileModel.fromJson(profileJson);
+    return await getProfile();
   }
 
   // Mock data temporarily
