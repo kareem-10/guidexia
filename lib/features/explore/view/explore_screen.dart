@@ -48,7 +48,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 verticalSpace(16),
                 SearchBarWidget(
                   controller: searchController,
-                  hintText: 'Search destinations, places...,',
+                  hintText: 'Where do you want to explore?',
                   onChanged: (value) {
                     context.read<ExploreCubit>().searchPlaces(value);
                   },

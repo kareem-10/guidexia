@@ -25,6 +25,8 @@ class NavBarWidget extends StatelessWidget {
     return BlocProvider(
       create: (context) => getIt<SavedCubit>()..getSaves(),
       child: PersistentTabView(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        resizeToAvoidBottomInset: false,
         navBarOverlap: const NavBarOverlap.full(),
         tabs: [
           PersistentTabConfig(
