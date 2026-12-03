@@ -54,6 +54,9 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   infinite_scroll_pagination: ^5.1.1
   path_provider: ^2.1.6
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  maplibre_gl: ^0.28.1
 
 dev_dependencies:
   flutter_test:

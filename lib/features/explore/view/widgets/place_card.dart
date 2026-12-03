@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:tourist_app/core/di/dependancy_injection.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
 import 'package:tourist_app/core/widgets/favorite_icon_button.dart';
 import 'package:tourist_app/features/explore/data/models/place_model.dart';
@@ -47,7 +48,7 @@ class PlaceCard extends StatelessWidget {
           children: [
             // Background image
             CachedNetworkImage(
-              imageUrl: imageUrl,
+              imageUrl: ImageUrlHelper.fixUrl(imageUrl) ?? '',
               fit: BoxFit.cover,
               fadeInDuration: const Duration(milliseconds: 400),
               placeholder: (_, _) =>

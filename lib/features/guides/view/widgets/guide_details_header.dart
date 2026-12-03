@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 
 import 'package:tourist_app/features/guides/data/models/guide_model.dart';
 
@@ -21,7 +22,7 @@ class GuideDetailsHeader extends StatelessWidget {
           _buildImagePlaceholder(context)
         else
           CachedNetworkImage(
-            imageUrl: imageUrl,
+            imageUrl: ImageUrlHelper.fixUrl(imageUrl) ?? '',
             fit: BoxFit.cover,
             placeholder: (_, _) => _buildImagePlaceholder(context),
             errorWidget: (_, _, _) => _buildImagePlaceholder(context),

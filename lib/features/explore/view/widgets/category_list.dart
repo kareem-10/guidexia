@@ -33,8 +33,6 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
     return SizedBox(
       height: 48.h,
       child: BlocBuilder<ExploreCubit, ExploreState>(

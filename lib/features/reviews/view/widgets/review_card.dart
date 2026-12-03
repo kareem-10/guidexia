@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
 
 class ReviewCard extends StatelessWidget {
@@ -49,7 +50,9 @@ class ReviewCard extends StatelessWidget {
                   radius: 22,
                   backgroundColor: scheme.primary.withValues(alpha: 0.7),
                   backgroundImage: hasImage
-                      ? CachedNetworkImageProvider(reviewerImageUrl!)
+                      ? CachedNetworkImageProvider(
+                          ImageUrlHelper.fixUrl(reviewerImageUrl) ?? '',
+                        )
                       : null,
                   child: !hasImage
                       ? Icon(

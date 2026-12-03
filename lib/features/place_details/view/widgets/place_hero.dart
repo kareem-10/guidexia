@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
 import 'package:tourist_app/features/explore/data/models/place_model.dart';
 
@@ -28,7 +29,7 @@ class PlaceHero extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
-              imageUrl: imageUrl,
+              imageUrl: ImageUrlHelper.fixUrl(imageUrl) ?? '',
               fit: BoxFit.cover,
               fadeInDuration: const Duration(milliseconds: 500),
               placeholder: (_, _) =>

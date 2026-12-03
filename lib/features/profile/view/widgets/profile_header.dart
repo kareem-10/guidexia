@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
 import 'package:tourist_app/features/profile/data/models/profile_model.dart';
 
@@ -52,7 +53,9 @@ class ProfileHeader extends StatelessWidget {
                         backgroundImage:
                             profile.imageUrl != null &&
                                 profile.imageUrl!.isNotEmpty
-                            ? CachedNetworkImageProvider(profile.imageUrl!)
+                            ? CachedNetworkImageProvider(
+                                ImageUrlHelper.fixUrl(profile.imageUrl) ?? '',
+                              )
                             : null,
                         child: (profile.imageUrl?.isNotEmpty ?? false)
                             ? null

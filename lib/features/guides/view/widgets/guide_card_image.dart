@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tourist_app/core/helpers/image_url_helper.dart';
 import 'package:tourist_app/core/widgets/favorite_icon_button.dart';
 import 'package:tourist_app/features/guides/data/models/guide_model.dart';
 
@@ -22,7 +23,7 @@ class GuideCardImage extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
-              imageUrl: guide.profileImageUrl ?? '',
+              imageUrl: ImageUrlHelper.fixUrl(guide.profileImageUrl) ?? '',
               fit: BoxFit.cover,
               placeholder: (_, _) => Container(
                 color: scheme.surfaceContainerHighest,
