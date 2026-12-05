@@ -1,42 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tourist_app/core/helpers/spacing.dart';
 
 class ExploreHeader extends StatelessWidget {
   const ExploreHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'DISCOVER',
-          style: TextStyle(
-            color: scheme.primary,
-            fontSize: 10.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 2.5,
-          ),
-        ),
-        verticalSpace(7),
-        Text(
           'Explore the world.',
           style: textTheme.headlineMedium?.copyWith(
-            fontSize: 29.sp,
+            fontSize: 25.sp,
             fontWeight: FontWeight.w800,
-            letterSpacing: -0.8,
+            letterSpacing: -0.7,
+            height: 1.15,
           ),
         ),
-        verticalSpace(5),
+        SizedBox(height: 3.h),
         Text(
           'Find your next unforgettable destination.',
           style: textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
-            fontSize: 12.sp,
+            fontSize: 11.sp,
+            height: 1.3,
           ),
         ),
       ],

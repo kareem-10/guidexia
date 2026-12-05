@@ -83,11 +83,11 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOutCubic,
-      height: 62.h,
-      padding: EdgeInsets.symmetric(horizontal: 11.w),
+      height: 53.h,
+      padding: EdgeInsets.symmetric(horizontal: 9.w),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(19.r),
+        borderRadius: BorderRadius.circular(17.r),
         border: Border.all(
           color: _isFocused
               ? scheme.primary.withValues(alpha: 0.65)
@@ -100,20 +100,20 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           // Search Icon
           AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            width: 42.w,
-            height: 42.w,
+            width: 36.w,
+            height: 36.w,
             decoration: BoxDecoration(
               color: scheme.primary.withValues(alpha: _isFocused ? 0.17 : 0.10),
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(12.r),
             ),
             child: Icon(
               Icons.search_rounded,
               color: scheme.primary,
-              size: 23.sp,
+              size: 21.sp,
             ),
           ),
 
-          SizedBox(width: 12.w),
+          SizedBox(width: 10.w),
 
           // Search Input
           Expanded(
@@ -125,7 +125,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               cursorColor: scheme.primary,
               textInputAction: TextInputAction.search,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 12.5.sp,
                 fontWeight: FontWeight.w500,
                 color: scheme.onSurface,
                 letterSpacing: 0.1,
@@ -137,7 +137,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 hintText: widget.hintText ?? 'Search destinations...',
                 hintStyle: TextStyle(
                   color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
-                  fontSize: 12.5.sp,
+                  fontSize: 11.5.sp,
                   fontWeight: FontWeight.w400,
                 ),
                 isCollapsed: true,
@@ -149,7 +149,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
             ),
           ),
 
-          // Animated Clear Button
+          // Clear Button
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             switchInCurve: Curves.easeOutBack,
@@ -166,12 +166,12 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                     onTap: _clearSearch,
                     behavior: HitTestBehavior.opaque,
                     child: SizedBox(
-                      width: 36.w,
-                      height: 42.h,
+                      width: 32.w,
+                      height: 38.h,
                       child: Center(
                         child: Container(
-                          width: 25.w,
-                          height: 25.w,
+                          width: 23.w,
+                          height: 23.w,
                           decoration: BoxDecoration(
                             color: scheme.onSurfaceVariant.withValues(
                               alpha: 0.09,
@@ -180,14 +180,14 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                           ),
                           child: Icon(
                             Icons.close_rounded,
-                            size: 15.sp,
+                            size: 14.sp,
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
                       ),
                     ),
                   )
-                : SizedBox(key: const ValueKey('empty'), width: 10.w),
+                : SizedBox(key: const ValueKey('empty'), width: 8.w),
           ),
         ],
       ),

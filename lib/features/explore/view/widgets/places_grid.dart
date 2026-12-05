@@ -17,44 +17,49 @@ class PlacesGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedGridView<int, PlaceModel>(
-      state: pagingState,
-      fetchNextPage: fetchNextPage,
+    final colors = Theme.of(context).colorScheme;
+
+    return SliverPadding(
       padding: EdgeInsets.only(top: 3.h, bottom: 100.h),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 13.w,
-        mainAxisSpacing: 16.h,
-        childAspectRatio: 0.70,
-      ),
-      builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
-        itemBuilder: (context, place, index) {
-          return PlaceCard(place: place);
-        },
-        noItemsFoundIndicatorBuilder: (context) {
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.travel_explore_rounded,
-                  size: 42.sp,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-                SizedBox(height: 12.h),
-                Text(
-                  'No places found',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                SizedBox(height: 5.h),
-                Text(
-                  'Try searching for another destination.',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
-            ),
-          );
-        },
+      sliver: PagedSliverGrid<int, PlaceModel>(
+        state: pagingState,
+        fetchNextPage: fetchNextPage,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 13.w,
+          mainAxisSpacing: 16.h,
+          childAspectRatio: 0.70,
+        ),
+        builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
+          itemBuilder: (context, place, index) {
+            return PlaceCard(place: place);
+          },
+          noItemsFoundIndicatorBuilder: (context) {
+            return Padding(
+              padding: EdgeInsets.symmetric(vertical: 45.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.travel_explore_rounded,
+                    size: 42.sp,
+                    color: colors.onSurfaceVariant,
+                  ),
+                  SizedBox(height: 12.h),
+                  Text(
+                    'No places found',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  SizedBox(height: 5.h),
+                  Text(
+                    'Try searching for another destination.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

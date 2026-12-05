@@ -5,6 +5,8 @@ import 'package:tourist_app/core/api/api_consumer.dart';
 import 'package:tourist_app/core/api/dio_consumer.dart';
 import 'package:tourist_app/core/helpers/cache_helper.dart';
 import 'package:tourist_app/core/helpers/secure_storage_helper.dart';
+import 'package:tourist_app/features/ai_assistant/data/repos/ai_repository.dart';
+import 'package:tourist_app/features/ai_assistant/view_model/cubit/ai_cubit.dart';
 import 'package:tourist_app/features/explore/data/repos/explore_repo.dart';
 import 'package:tourist_app/features/explore/view_model/cubit/explore_cubit.dart';
 import 'package:tourist_app/features/guides/data/repos/guides_repo.dart';
@@ -118,4 +120,8 @@ Future<void> setupGetIt({CacheHelper? cacheHelper}) async {
   getIt.registerLazySingleton<ReviewsRepo>(() => ReviewsRepo(getIt()));
 
   getIt.registerFactory<ReviewsCubit>(() => ReviewsCubit(getIt()));
+
+  //AI
+  getIt.registerLazySingleton<AiRepository>(() => AiRepository(getIt()));
+  getIt.registerFactory<AiCubit>(() => AiCubit(getIt<AiRepository>()));
 }

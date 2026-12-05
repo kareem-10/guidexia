@@ -15,6 +15,12 @@ class EndPoints {
   static const String favorites = 'Favorites';
   static const String favoritesToggle = 'Favorites/toggle';
   static const String favoritesCheck = 'Favorites/check';
+
+  static const String aiChat = 'Ai/chat';
+  static String aiChatHistory(int sessionId) => 'Ai/chat/$sessionId/history';
+  static const String aiGenerateTrip = 'Ai/generate-trip';
+  static const String aiSaveTrip = 'Ai/save-trip';
+  static const String aiPreferences = 'Ai/preferences';
 }
 
 class ApiKey {
