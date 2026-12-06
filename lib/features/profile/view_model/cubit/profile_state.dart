@@ -1,3 +1,5 @@
+import 'package:tourist_app/features/profile/data/models/trip_model.dart';
+
 import '../../data/models/profile_model.dart';
 
 enum ProfileStatus { initial, loading, success, failure }

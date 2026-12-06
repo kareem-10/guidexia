@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tourist_app/core/helpers/secure_storage_helper.dart';
+import 'package:tourist_app/features/profile/data/models/trip_model.dart';
 import '../../data/models/profile_model.dart';
 import '../../data/repos/profile_repository.dart';
 import 'profile_state.dart';
@@ -115,4 +116,21 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   void toggleAppNotifications(bool value) =>
       emit(state.copyWith(appNotifications: value));
+
+  Future<void> refreshTrips() async {
+    try {
+      final results = await Future.wait([
+        _profileRepository.getTrips(upcoming: true),
+        _profileRepository.getTrips(upcoming: false),
+      ]);
+
+      if (isClosed) return;
+
+      emit(state.copyWith(upcomingTrips: results[0], pastTrips: results[1]));
+    } catch (e) {
+      if (isClosed) return;
+
+      emit(state.copyWith(errorMessage: e.toString()));
+    }
+  }
 }

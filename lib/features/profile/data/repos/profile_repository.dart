@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:tourist_app/core/api/api_consumer.dart';
 import 'package:tourist_app/core/api/end_ponits.dart';
+import 'package:tourist_app/features/profile/data/models/trip_model.dart';
 
 import '../models/profile_model.dart';
 

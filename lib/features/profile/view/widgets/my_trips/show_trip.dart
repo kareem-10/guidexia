@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tourist_app/core/helpers/spacing.dart';
-import 'package:tourist_app/features/profile/data/models/profile_model.dart';
+import 'package:tourist_app/features/profile/data/models/trip_model.dart';
+import 'package:tourist_app/features/profile/view/widgets/trip_details/trip_details_screen.dart';
 import 'trip_card.dart';
 
 void showTrips(
@@ -90,7 +91,20 @@ void showTrips(
                             count: upcomingTrips.length,
                           ),
                           ...upcomingTrips.map(
-                            (trip) => TripCard(trip: trip, isPast: false),
+                            (trip) => TripCard(
+                              trip: trip,
+                              isPast: false,
+                              onTap: () {
+                                Navigator.of(context).pop();
+
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        TripDetailsScreen(trip: trip),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ],
                         if (pastTrips.isNotEmpty) ...[
@@ -100,7 +114,20 @@ void showTrips(
                             count: pastTrips.length,
                           ),
                           ...pastTrips.map(
-                            (trip) => TripCard(trip: trip, isPast: true),
+                            (trip) => TripCard(
+                              trip: trip,
+                              isPast: true,
+                              onTap: () {
+                                Navigator.of(context).pop();
+
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        TripDetailsScreen(trip: trip),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ],
                       ],

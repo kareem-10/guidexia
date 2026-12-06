@@ -10,7 +10,7 @@ import 'package:tourist_app/features/profile/view/widgets/show_edit_profile.dart
 import 'package:tourist_app/features/profile/view/widgets/show_notifications.dart';
 import 'package:tourist_app/features/profile/view/widgets/show_personal_info.dart';
 import 'package:tourist_app/features/profile/view/widgets/show_settings.dart';
-import 'package:tourist_app/features/profile/view/widgets/show_trip.dart';
+import 'package:tourist_app/features/profile/view/widgets/my_trips/show_trip.dart';
 import 'package:tourist_app/features/profile/view_model/cubit/profile_cubit.dart';
 import 'package:tourist_app/features/profile/view_model/cubit/profile_state.dart';
 
@@ -51,11 +51,21 @@ class ProfileContent extends StatelessWidget {
               icon: Icons.map_outlined,
               title: 'My trips',
               subtitle: 'Your upcoming and past adventures',
-              onTap: () => showTrips(
-                context,
-                upcomingTrips: state.upcomingTrips,
-                pastTrips: state.pastTrips,
-              ),
+              onTap: () async {
+                final cubit = context.read<ProfileCubit>();
+
+                await cubit.refreshTrips();
+
+                if (!context.mounted) return;
+
+                final updatedState = cubit.state;
+
+                showTrips(
+                  context,
+                  upcomingTrips: updatedState.upcomingTrips,
+                  pastTrips: updatedState.pastTrips,
+                );
+              },
             ),
             ProfileMenuData(
               icon: Icons.notifications_none_rounded,
