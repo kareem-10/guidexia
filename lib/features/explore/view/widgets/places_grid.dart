@@ -21,7 +21,7 @@ class PlacesGrid extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return SliverPadding(
-      padding: EdgeInsets.only(top: 3.h, bottom: 100.h),
+      padding: EdgeInsets.only(bottom: 100.h),
       sliver: PagedSliverGrid<int, PlaceModel>(
         state: pagingState,
         fetchNextPage: fetchNextPage,

@@ -15,19 +15,19 @@ class ExploreHeader extends StatelessWidget {
         Text(
           'Explore the world.',
           style: textTheme.headlineMedium?.copyWith(
-            fontSize: 25.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.7,
-            height: 1.15,
+            fontSize: 27.sp,
+            fontWeight: FontWeight.w500,
+            letterSpacing: -0.5,
+            height: 1.2,
           ),
         ),
-        SizedBox(height: 3.h),
         Text(
           'Find your next unforgettable destination.',
           style: textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
-            fontSize: 11.sp,
-            height: 1.3,
+            fontSize: 11.5.sp,
+            fontWeight: FontWeight.w400,
+            height: 1.4,
           ),
         ),
       ],

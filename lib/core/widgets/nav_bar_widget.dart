@@ -1,6 +1,7 @@
 import 'dart:ui'; // مهم جداً لاستيراد ImageFilter
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:tourist_app/core/di/dependancy_injection.dart';
 import 'package:tourist_app/features/explore/view/explore_screen.dart';
@@ -38,6 +39,12 @@ class NavBarWidget extends StatelessWidget {
               icon: const Icon(Icons.explore_outlined),
               activeForegroundColor: primary,
               activeColorSecondary: primary,
+              inactiveBackgroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
+              inactiveForegroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
               title: "Explore",
             ),
           ),
@@ -50,6 +57,12 @@ class NavBarWidget extends StatelessWidget {
               icon: const Icon(Icons.group_outlined),
               activeForegroundColor: primary,
               activeColorSecondary: primary,
+              inactiveBackgroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
+              inactiveForegroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
               title: "Guides",
             ),
           ),
@@ -62,6 +75,12 @@ class NavBarWidget extends StatelessWidget {
               icon: const Icon(Icons.hotel_outlined),
               activeForegroundColor: primary,
               activeColorSecondary: primary,
+              inactiveBackgroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
+              inactiveForegroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
               title: "Stays",
             ),
           ),
@@ -71,6 +90,12 @@ class NavBarWidget extends StatelessWidget {
               icon: const Icon(Icons.favorite_border_outlined),
               activeForegroundColor: primary,
               activeColorSecondary: primary,
+              inactiveBackgroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
+              inactiveForegroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
               title: "Saved",
             ),
           ),
@@ -83,32 +108,74 @@ class NavBarWidget extends StatelessWidget {
               icon: const Icon(Icons.person_outlined),
               activeForegroundColor: primary,
               activeColorSecondary: primary,
+              inactiveBackgroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
+              inactiveForegroundColor: isDark
+                  ? Colors.grey.shade500
+                  : Colors.black45,
               title: "Profile",
             ),
           ),
         ],
+
         navBarBuilder: (navBarConfig) => Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+          padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 18.h),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(30.r),
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
               child: Container(
                 decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.black.withValues(alpha: 0.2)
-                      : Colors.white.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(30),
+                      ? const Color(0xFF172727).withValues(alpha: 0.3)
+                      : Colors.white.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(30.r),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.3),
-                    width: 1.0,
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.12)
+                        : Colors.white.withValues(alpha: 0.5),
+                    width: 1.1,
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha: isDark ? 0.22 : 0.09,
+                      ),
+                      blurRadius: 28.r,
+                      spreadRadius: 1,
+                      offset: Offset(0, 9.h),
+                    ),
+                  ],
                 ),
-                child: Style6BottomNavBar(
-                  navBarConfig: navBarConfig,
-                  navBarDecoration: const NavBarDecoration(
-                    color: Colors.transparent,
-                  ),
+                child: Stack(
+                  children: [
+                    // Subtle glass highlight
+                    Positioned(
+                      top: 0,
+                      left: 25.w,
+                      right: 25.w,
+                      child: Container(
+                        height: 1,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.white.withValues(alpha: 0.65),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    Style6BottomNavBar(
+                      navBarConfig: navBarConfig,
+                      navBarDecoration: const NavBarDecoration(
+                        color: Colors.transparent,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

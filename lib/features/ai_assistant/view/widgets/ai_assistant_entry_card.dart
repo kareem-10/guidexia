@@ -12,77 +12,100 @@ class AiAssistantEntryCard extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(19.r),
+      borderRadius: BorderRadius.circular(18.r),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(19.r),
+        borderRadius: BorderRadius.circular(18.r),
         child: Ink(
-          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 14.h),
+          padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [colors.primary, colors.tertiary],
-              begin: Alignment.topLeft,
+              colors: [
+                colors.primary,
+                Color.lerp(colors.primary, colors.tertiary, 0.45)!,
+              ],
+              begin: Alignment.centerLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(19.r),
+            borderRadius: BorderRadius.circular(18.r),
             boxShadow: [
               BoxShadow(
-                color: colors.primary.withValues(alpha: 0.16),
-                blurRadius: 14,
-                offset: const Offset(0, 5),
+                color: colors.primary.withValues(alpha: 0.15),
+                blurRadius: 12.r,
+                offset: Offset(0, 4.h),
               ),
             ],
           ),
           child: Row(
             children: [
+              // AI Icon
               Container(
-                width: 43.w,
-                height: 43.w,
+                width: 40.w,
+                height: 40.w,
                 decoration: BoxDecoration(
-                  color: colors.onPrimary.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(14.r),
+                  color: colors.onPrimary.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(13.r),
+                  border: Border.all(
+                    color: colors.onPrimary.withValues(alpha: 0.12),
+                    width: 1,
+                  ),
                 ),
                 child: Icon(
                   Icons.auto_awesome_rounded,
                   color: colors.onPrimary,
-                  size: 23.sp,
+                  size: 21.sp,
                 ),
               ),
 
-              SizedBox(width: 12.w),
+              SizedBox(width: 11.w),
 
+              // Text
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Guidexia AI',
-                      style: TextStyle(
-                        color: colors.onPrimary,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-
-                    SizedBox(height: 4.h),
-
-                    Text(
-                      'Your personal travel companion',
+                      'Plan with Guidexia AI',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: colors.onPrimary.withValues(alpha: 0.8),
-                        fontSize: 10.sp,
+                        color: colors.onPrimary,
+                        fontSize: 12.5.sp,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.1,
+                      ),
+                    ),
+                    SizedBox(height: 3.h),
+                    Text(
+                      'Discover places & create your trip',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colors.onPrimary.withValues(alpha: 0.78),
+                        fontSize: 9.5.sp,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
                 ),
               ),
 
-              Icon(
-                Icons.arrow_forward_rounded,
-                color: colors.onPrimary,
-                size: 21.sp,
+              SizedBox(width: 8.w),
+
+              // Arrow
+              Container(
+                width: 30.w,
+                height: 30.w,
+                decoration: BoxDecoration(
+                  color: colors.onPrimary.withValues(alpha: 0.13),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  color: colors.onPrimary,
+                  size: 16.sp,
+                ),
               ),
             ],
           ),

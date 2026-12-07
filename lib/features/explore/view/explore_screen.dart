@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tourist_app/core/di/dependancy_injection.dart';
 
+import 'package:tourist_app/core/di/dependancy_injection.dart';
 import 'package:tourist_app/core/widgets/search_bar_widget.dart';
 
 import 'package:tourist_app/features/ai_assistant/view/screens/ai_chat_screen.dart';
@@ -49,107 +49,128 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _section(Widget child, {double bottom = 16}) {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: bottom.h),
-        child: child,
-      ),
+  Widget _buildPlacesContent() {
+    return BlocBuilder<ExploreCubit, ExploreState>(
+      builder: (context, state) {
+        if (state is ExploreLoading) {
+          return const SliverToBoxAdapter(child: ExploreShimmer());
+        }
+
+        if (state is ExploreFailure) {
+          return SliverFillRemaining(
+            hasScrollBody: false,
+            child: _ExploreError(
+              message: state.message,
+              onRetry: () {
+                context.read<ExploreCubit>().getPlaces();
+              },
+            ),
+          );
+        }
+
+        if (state is ExploreSuccess) {
+          return PlacesGrid(
+            pagingState: state.pagingState,
+            fetchNextPage: context.read<ExploreCubit>().fetchNextPage,
+          );
+        }
+
+        return const SliverToBoxAdapter(child: SizedBox.shrink());
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        FocusManager.instance.primaryFocus?.unfocus();
-      },
-      child: Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 22.w),
-            child: BlocBuilder<ExploreCubit, ExploreState>(
-              builder: (context, state) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const ExploreHeader(),
-                    SizedBox(height: 15.h),
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 22.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 5.h),
 
-                    SearchBarWidget(
-                      controller: searchController,
-                      hintText: 'Where do you want to explore?',
-                      onChanged: (value) {
-                        context.read<ExploreCubit>().searchPlaces(value);
-                      },
-                    ),
-                    SizedBox(height: 15.h),
+              const ExploreHeader(),
 
-                    const CategoryList(),
-                    SizedBox(height: 17.h),
+              SizedBox(height: 20.h),
 
-                    Expanded(
-                      child: CustomScrollView(
-                        keyboardDismissBehavior:
-                            ScrollViewKeyboardDismissBehavior.onDrag,
-                        slivers: [
-                          _section(
-                            AiAssistantEntryCard(onTap: _openAiAssistant),
-                            bottom: 19,
-                          ),
+              SearchBarWidget(
+                controller: searchController,
+                hintText: 'Where do you want to explore?',
+                onChanged: (value) {
+                  context.read<ExploreCubit>().searchPlaces(value);
+                },
+              ),
 
-                          if (state is ExploreLoading)
-                            SliverToBoxAdapter(child: const ExploreShimmer())
-                          else if (state is ExploreFailure)
-                            SliverFillRemaining(
-                              hasScrollBody: false,
-                              child: Center(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.wifi_off_rounded,
-                                      size: 38.sp,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurfaceVariant,
-                                    ),
-                                    SizedBox(height: 12.h),
-                                    Text(
-                                      state.message,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    SizedBox(height: 12.h),
-                                    ElevatedButton(
-                                      onPressed: () {
-                                        context
-                                            .read<ExploreCubit>()
-                                            .getPlaces();
-                                      },
-                                      child: const Text('Retry'),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
-                          else if (state is ExploreSuccess)
-                            PlacesGrid(
-                              pagingState: state.pagingState,
-                              fetchNextPage: context
-                                  .read<ExploreCubit>()
-                                  .fetchNextPage,
-                            )
-                          else
-                            const SliverToBoxAdapter(child: SizedBox.shrink()),
-                        ],
+              SizedBox(height: 19.h),
+
+              const CategoryList(),
+
+              SizedBox(height: 19.h),
+
+              Expanded(
+                child: CustomScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 15.h),
+                        child: AiAssistantEntryCard(onTap: _openAiAssistant),
                       ),
                     ),
+
+                    _buildPlacesContent(),
                   ],
-                );
-              },
-            ),
+                ),
+              ),
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ExploreError extends StatelessWidget {
+  const _ExploreError({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.wifi_off_rounded,
+              size: 42.sp,
+              color: scheme.onSurfaceVariant,
+            ),
+            SizedBox(height: 14.h),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            SizedBox(height: 18.h),
+            ElevatedButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Try again'),
+            ),
+          ],
         ),
       ),
     );
