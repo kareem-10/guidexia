@@ -11,14 +11,14 @@ class PlaceDetailsAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return SliverAppBar(
       expandedHeight: 380.h,
       pinned: true,
       stretch: true,
-      backgroundColor: scheme.surface,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
+      scrolledUnderElevation: 0,
       leading: Padding(
         padding: EdgeInsets.all(8.w),
         child: RoundButton(
