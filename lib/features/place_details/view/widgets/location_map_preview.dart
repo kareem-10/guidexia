@@ -27,7 +27,6 @@ class LocationMapPreview extends StatefulWidget {
 }
 
 class _LocationMapPreviewState extends State<LocationMapPreview> {
-  MapLibreMapController? _mapController;
   bool _mapLoaded = false;
 
   static const String _mapStyle =
@@ -47,41 +46,20 @@ class _LocationMapPreviewState extends State<LocationMapPreview> {
         lng <= 180;
   }
 
-  Future<void> _onStyleLoaded() async {
-    final controller = _mapController;
+  @override
+  void didUpdateWidget(covariant LocationMapPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
 
-    if (controller == null || !_hasCoordinates) return;
-
-    try {
-      final position = LatLng(widget.latitude!, widget.longitude!);
-
-      await controller.addCircle(
-        CircleOptions(
-          geometry: position,
-          circleRadius: 24,
-          circleColor: '#0D9488',
-          circleOpacity: 0.18,
-          circleStrokeWidth: 0,
-        ),
-      );
-
-      await controller.addCircle(
-        CircleOptions(
-          geometry: position,
-          circleRadius: 10,
-          circleColor: '#0D9488',
-          circleOpacity: 1,
-          circleStrokeColor: '#FFFFFF',
-          circleStrokeWidth: 3,
-        ),
-      );
-    } catch (error) {
-      debugPrint('Map marker error: $error');
+    if (oldWidget.latitude != widget.latitude ||
+        oldWidget.longitude != widget.longitude) {
+      _mapLoaded = false;
     }
+  }
 
-    if (mounted) {
-      setState(() => _mapLoaded = true);
-    }
+  void _onStyleLoaded() {
+    if (!mounted) return;
+
+    setState(() => _mapLoaded = true);
   }
 
   @override
@@ -89,6 +67,9 @@ class _LocationMapPreviewState extends State<LocationMapPreview> {
     if (!_hasCoordinates) {
       return const LocationMapUnavailable();
     }
+
+    final latitude = widget.latitude!;
+    final longitude = widget.longitude!;
 
     return Container(
       height: 245.h,
@@ -108,15 +89,12 @@ class _LocationMapPreviewState extends State<LocationMapPreview> {
           children: [
             Positioned.fill(
               child: MapLibreMap(
-                key: const ValueKey('guidexia-map'),
+                key: ValueKey('guidexia-map-$latitude-$longitude'),
                 styleString: _mapStyle,
                 initialCameraPosition: CameraPosition(
-                  target: LatLng(widget.latitude!, widget.longitude!),
+                  target: LatLng(latitude, longitude),
                   zoom: 15.5,
                 ),
-                onMapCreated: (controller) {
-                  _mapController = controller;
-                },
                 onStyleLoadedCallback: _onStyleLoaded,
                 onMapClick: (_, _) => widget.onTap(),
                 compassEnabled: false,
@@ -131,16 +109,22 @@ class _LocationMapPreviewState extends State<LocationMapPreview> {
               ),
             ),
 
+            // Native map controller is no longer needed
+            // for displaying the location marker.
+            const Positioned.fill(
+              child: IgnorePointer(child: Center(child: _LocationMapMarker())),
+            ),
+
             Positioned(
-              top: 12.h,
-              left: 12.w,
-              right: 12.w,
+              top: 12,
+              left: 12,
+              right: 12,
               child: LocationMapPlaceCard(placeName: widget.placeName),
             ),
 
             Positioned(
-              left: 12.w,
-              bottom: 12.h,
+              left: 12,
+              bottom: 12,
               child: const LocationMapDirectionsHint(),
             ),
 
@@ -162,6 +146,47 @@ class _LocationMapPreviewState extends State<LocationMapPreview> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LocationMapMarker extends StatelessWidget {
+  const _LocationMapMarker();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 54,
+      height: 54,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFF0D9488).withValues(alpha: 0.18),
+            ),
+          ),
+          Container(
+            width: 23,
+            height: 23,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFF0D9488),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
