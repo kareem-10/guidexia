@@ -8,14 +8,15 @@ class ExploreShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final isDark = scheme.brightness == Brightness.dark;
 
-    final base = scheme.brightness == Brightness.dark
-        ? const Color(0xFF292929)
-        : const Color(0xFFE5E8EB);
+    final base = isDark
+        ? scheme.surfaceContainerHighest
+        : const Color(0xFFE5E9EC);
 
-    final highlight = scheme.brightness == Brightness.dark
-        ? const Color(0xFF3A3A3A)
-        : const Color(0xFFF7F8FA);
+    final highlight = isDark
+        ? scheme.surfaceContainerHighest.withValues(alpha: 0.55)
+        : const Color(0xFFF8FAFB);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -24,6 +25,7 @@ class ExploreShimmer extends StatelessWidget {
         return Shimmer.fromColors(
           baseColor: base,
           highlightColor: highlight,
+          period: const Duration(milliseconds: 1400),
           child: Padding(
             padding: EdgeInsets.only(top: 3.h, bottom: 100.h),
             child: Wrap(

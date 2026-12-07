@@ -18,6 +18,7 @@ class PlacesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return SliverPadding(
       padding: EdgeInsets.only(top: 3.h, bottom: 100.h),
@@ -40,20 +41,32 @@ class PlacesGrid extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.travel_explore_rounded,
-                    size: 42.sp,
-                    color: colors.onSurfaceVariant,
+                  Container(
+                    padding: EdgeInsets.all(18.r),
+                    decoration: BoxDecoration(
+                      color: colors.primary.withValues(alpha: 0.09),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.travel_explore_rounded,
+                      size: 36.sp,
+                      color: colors.primary,
+                    ),
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 16.h),
                   Text(
                     'No places found',
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                  SizedBox(height: 5.h),
+                  SizedBox(height: 6.h),
                   Text(
                     'Try searching for another destination.',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),

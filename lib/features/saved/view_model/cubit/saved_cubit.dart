@@ -98,6 +98,11 @@ class SavedCubit extends Cubit<SavedState> {
       getCurrentSaves: _getCurrentSaves,
       onUpdate: _emitSuccess,
     );
+
+    // Notify UI that toggling has finished.
+    if (state is SavedSuccess) {
+      _emitSuccess(_getCurrentSaves());
+    }
   }
 
   Future<void> togglePlaceSave(int id) {
