@@ -62,6 +62,7 @@ class AiCubit extends Cubit<AiState> {
             clearError: true,
           ),
         );
+        loadChatSessions(force: true);
       },
     );
   }
@@ -102,7 +103,12 @@ class AiCubit extends Cubit<AiState> {
   void startNewChat() {
     if (isClosed) return;
 
-    emit(const AiState());
+    emit(
+      AiState(
+        chatSessions: state.chatSessions,
+        isLoadingSessions: state.isLoadingSessions,
+      ),
+    );
   }
 
   // Clear current error
@@ -160,6 +166,47 @@ class AiCubit extends Cubit<AiState> {
         );
       },
     );
+  }
+
+  Future<void> loadChatSessions({bool force = false}) async {
+    if ((state.isLoadingSessions && !force) || isClosed) return;
+
+    emit(state.copyWith(isLoadingSessions: true, clearError: true));
+
+    final result = await aiRepository.getChatSessions();
+
+    if (isClosed) return;
+
+    result.fold(
+      (failure) {
+        emit(
+          state.copyWith(
+            isLoadingSessions: false,
+            errorMessage: AiErrorMapper.map(failure),
+          ),
+        );
+      },
+      (sessions) {
+        emit(
+          state.copyWith(
+            chatSessions: sessions,
+            isLoadingSessions: false,
+            clearError: true,
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> selectChatSession(int sessionId) async {
+    if (state.isLoadingHistory ||
+        state.isSending ||
+        state.sessionId == sessionId ||
+        isClosed) {
+      return;
+    }
+
+    await loadChatHistory(sessionId);
   }
 
   // Save the generated itinerary only once

@@ -1,4 +1,5 @@
 import 'package:tourist_app/features/ai_assistant/data/models/chat_message_model.dart';
+import 'package:tourist_app/features/ai_assistant/data/models/chat_session_model.dart';
 import 'package:tourist_app/features/ai_assistant/data/models/generated_itinerary_model.dart';
 
 class AiState {
@@ -11,6 +12,8 @@ class AiState {
   final bool isGeneratingTrip;
   final bool isSavingTrip;
   final int? savedTripId;
+  final List<ChatSessionModel> chatSessions;
+  final bool isLoadingSessions;
 
   const AiState({
     this.messages = const [],
@@ -22,6 +25,8 @@ class AiState {
     this.isGeneratingTrip = false,
     this.isSavingTrip = false,
     this.savedTripId,
+    this.chatSessions = const [],
+    this.isLoadingSessions = false,
   });
 
   AiState copyWith({
@@ -38,6 +43,8 @@ class AiState {
     bool? isSavingTrip,
     int? savedTripId,
     bool clearSavedTripId = false,
+    List<ChatSessionModel>? chatSessions,
+    bool? isLoadingSessions,
   }) {
     return AiState(
       messages: messages ?? this.messages,
@@ -51,6 +58,8 @@ class AiState {
       isGeneratingTrip: isGeneratingTrip ?? this.isGeneratingTrip,
       isSavingTrip: isSavingTrip ?? this.isSavingTrip,
       savedTripId: clearSavedTripId ? null : savedTripId ?? this.savedTripId,
+      chatSessions: chatSessions ?? this.chatSessions,
+      isLoadingSessions: isLoadingSessions ?? this.isLoadingSessions,
     );
   }
 }

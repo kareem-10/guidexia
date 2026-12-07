@@ -57,7 +57,16 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   void _openHistory() {
     FocusManager.instance.primaryFocus?.unfocus();
+
+    context.read<AiCubit>().loadChatSessions();
+
     _scaffoldKey.currentState?.openEndDrawer();
+  }
+
+  void _selectSession(int sessionId) {
+    _scaffoldKey.currentState?.closeEndDrawer();
+
+    context.read<AiCubit>().selectChatSession(sessionId);
   }
 
   void _goBack() {
@@ -86,11 +95,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
       endDrawer: ChatHistoryDrawer(
         onNewChat: _startNewChat,
         onPlanTrip: () {
-          _scaffoldKey.currentState?.closeEndDrawer();
+          Navigator.pop(context);
           _openTripPlanner();
         },
+        onSelectSession: _selectSession,
       ),
-
       body: SafeArea(
         child: Column(
           children: [
@@ -103,11 +112,19 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
             Expanded(
               child: BlocConsumer<AiCubit, AiState>(
-                listenWhen: (previous, current) =>
-                    previous.errorMessage != current.errorMessage &&
-                    current.errorMessage != null,
+                listenWhen: (previous, current) {
+                  return (previous.errorMessage != current.errorMessage &&
+                          current.errorMessage != null) ||
+                      (previous.isLoadingHistory &&
+                          !current.isLoadingHistory &&
+                          current.errorMessage == null);
+                },
                 listener: (context, state) {
-                  showToast(state.errorMessage!);
+                  if (state.errorMessage != null) {
+                    showToast(state.errorMessage!);
+                  } else {
+                    _scrollToBottom();
+                  }
                 },
                 builder: (context, state) {
                   return ChatMessagesList(

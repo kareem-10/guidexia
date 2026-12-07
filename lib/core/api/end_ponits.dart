@@ -21,6 +21,7 @@ class EndPoints {
   static const String aiGenerateTrip = 'Ai/generate-trip';
   static const String aiSaveTrip = 'Ai/save-trip';
   static const String aiPreferences = 'Ai/preferences';
+  static const String aiChatSessions = 'Ai/chat/sessions';
 }
 
 class ApiKey {
